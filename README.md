@@ -13,7 +13,7 @@ Built for the Burn The Chat buildathon, Renderer track.
 
 ## Install
 
-Windows PowerShell 5.1 or PowerShell 7: `Expand-Archive openui-powershell-0.1.0.zip`, then `Import-Module .\OpenUI\OpenUI.psd1`.
+Windows PowerShell 5.1 or PowerShell 7: `Expand-Archive openui-powershell-0.1.1.zip`, then `Import-Module .\OpenUI\OpenUI.psd1`.
 
 ```powershell
 Get-Process | ConvertTo-OpenUI -Property Name, Id, CPU, WS | Show-OpenUI -Prompt 'Dashboard of the heaviest processes'

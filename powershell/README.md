@@ -24,11 +24,11 @@ The stack is **native Windows desktop UI (WPF)**: real `Window`, `Grid`, `ComboB
 
 Needs Windows with Windows PowerShell 5.1 (built in) or PowerShell 7. No .NET SDK: the C# core is compiled on first import by `Add-Type` (the built-in .NET Framework compiler on 5.1, Roslyn on 7) and the result is cached under `%LOCALAPPDATA%\OpenUI\cache`.
 
-1. Download `openui-powershell-0.1.0.zip` from the repo's Releases page (or build it: `pwsh -NoProfile -File powershell/tools/package.ps1`, output in `dist/`).
+1. Download `openui-powershell-0.1.1.zip` from the repo's Releases page (or build it: `pwsh -NoProfile -File powershell/tools/package.ps1`, output in `dist/`).
 2. Unblock and extract it, anywhere (the archive holds one folder, `OpenUI/`, with `OpenUI.psd1`, `OpenUI.psm1`, `Public/`, `src/`, `libraries/`, `samples/`, `LICENSE`, `LICENSE-openui` and `THIRD_PARTY_NOTICES.md`):
    ```powershell
-   Unblock-File .\openui-powershell-0.1.0.zip
-   Expand-Archive .\openui-powershell-0.1.0.zip -DestinationPath $HOME\openui
+   Unblock-File .\openui-powershell-0.1.1.zip
+   Expand-Archive .\openui-powershell-0.1.1.zip -DestinationPath $HOME\openui
    ```
 3. Import it:
    ```powershell
