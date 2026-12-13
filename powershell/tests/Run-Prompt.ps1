@@ -1,5 +1,5 @@
 # Byte-exact golden test of the system prompt builder against the output of lang-core's
-# generateSystemPrompt (godot/tests/golden/*). Prints "prompt N/N". Nonzero exit on failure.
+# generateSystemPrompt (powershell/tests/golden/*). Prints "prompt N/N". Nonzero exit on failure.
 . (Join-Path $PSScriptRoot 'TestCommon.ps1')
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -8,7 +8,7 @@ function Read-Utf8([string]$path) { [System.IO.File]::ReadAllText($path, $utf8) 
 $cases = New-Object System.Collections.ArrayList
 $libText = Read-Utf8 (Join-Path $script:FixturesDir 'library.json')
 [void]$cases.Add(@{ Name = 'library'; Library = [OpenUI.Core.Json]::Parse($libText); Options = $null; Golden = Join-Path $script:GoldenDir 'prompt_library.txt' })
-$upstream = Join-Path $script:RepoRoot 'godot\addons\openui\libraries\upstream\openui-react-ui.spec.json'
+$upstream = Join-Path $script:GoldenDir 'openui-react-ui.spec.json'
 [void]$cases.Add(@{ Name = 'react_ui'; Library = [OpenUI.Core.Json]::Parse((Read-Utf8 $upstream)); Options = $null; Golden = Join-Path $script:GoldenDir 'prompt_react_ui.txt' })
 foreach ($f in (Get-ChildItem -Path $script:GoldenDir -Filter '*.case.json' | Sort-Object Name)) {
     $c = [OpenUI.Core.Json]::Parse((Read-Utf8 $f.FullName))

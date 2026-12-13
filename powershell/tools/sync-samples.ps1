@@ -9,11 +9,12 @@ $from = Join-Path $repo 'godot\addons\openui\samples'
 $to = Join-Path $psRoot 'OpenUI\samples'
 New-Item -ItemType Directory -Force -Path $to | Out-Null
 $n = 0
-foreach ($f in (Get-ChildItem -Path $from -File | Where-Object { $_.Extension -in '.oui', '.json' })) {
+if (-not (Test-Path -LiteralPath $from)) { Write-Host 'no godot\addons\openui\samples here (stand-alone repo); keeping the committed samples' }
+else { foreach ($f in (Get-ChildItem -Path $from -File | Where-Object { $_.Extension -in '.oui', '.json' })) {
     if ($f.BaseName -like 'process_dashboard*') { continue }
     Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to $f.Name) -Force
     $n++
-}
+} }
 Write-Host "copied $n sample files from godot\addons\openui\samples"
 $oui = Join-Path $to 'process_dashboard.oui'
 $stream = Join-Path $to 'process_dashboard.stream.json'

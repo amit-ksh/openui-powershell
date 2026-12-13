@@ -18,6 +18,9 @@ import contextlib
 repo = pathlib.Path(__file__).resolve().parent.parent.parent
 godot_gen = repo / "tools" / "gen_godot_library.py"
 godot_out = repo / "godot/addons/openui/libraries/openui-godot.library.json"
+if not godot_gen.exists():
+    raise SystemExit("needs tools/gen_godot_library.py from the monorepo (https://github.com/amit-ksh/openui-connector); "
+                     "the generated library is committed, so nothing to do here")
 
 # Reuse the Godot generator's logic: run it for its side-effect free pieces by executing it
 # against a scratch copy of its output path, then read the library it produced.

@@ -3,7 +3,7 @@ Set-StrictMode -Version 2.0
 $script:PsRoot = Split-Path -Parent $PSScriptRoot
 $script:RepoRoot = Split-Path -Parent $script:PsRoot
 $script:FixturesDir = Join-Path $script:RepoRoot 'spec-fixtures\1.0'
-$script:GoldenDir = Join-Path $script:RepoRoot 'godot\tests\golden'
+$script:GoldenDir = Join-Path $script:RepoRoot 'powershell\tests\golden'
 
 Import-Module (Join-Path $script:PsRoot 'OpenUI\OpenUI.psd1') -Force
 
